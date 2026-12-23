@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Ignacio Zañartu Höppner</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ignacio Zañartu Höppner, ingeniero en computación e informática. Software de punta a punta e IA aplicada. Santiago, Chile.">
+<meta name="description" content="Ingeniero en computación en Santiago de Chile. Mis proyectos, contados como un viaje en barco.">
 <link rel="canonical" href="https://ignaciozanahopp.github.io/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ignaciozanahopp.github.io/"><meta property="og:title" content="Ignacio Zañartu Höppner, portafolio">
-<meta property="og:description" content="Ingeniero en Computación e Informática. Software de punta a punta e IA aplicada. Un portafolio que se recorre en barco."><meta property="og:image" content="https://ignaciozanahopp.github.io/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Ingeniero en computación en Santiago de Chile. Mis proyectos, contados como un viaje en barco."><meta property="og:image" content="https://ignaciozanahopp.github.io/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -27,7 +27,7 @@
 <section id="inicio" data-n="Inicio">
   <div class="hero">
     <h1>Ignacio Zañartu Höppner</h1>
-    <p>Ingeniero en Computación e Informática. Desarrollo software de punta a punta, del diseño a producción, y uso inteligencia artificial para resolver problemas concretos.</p>
+    <p>Hola, soy ingeniero en computación e informática. Me gusta hacer software completo, desde la idea hasta que alguien lo está usando, y meterle IA cuando de verdad sirve.</p>
     <div class="btns"><a class="btn rojo" href="#ohralia">Ver proyectos</a><a class="btn" href="#contacto">Contacto</a></div>
   </div>
   <button id="salto" type="button">Impulsar el barco</button>
@@ -36,8 +36,8 @@
 <section id="ohralia" data-n="Ohralia" class="der">
   <article class="panel">
     <h2>Ohralia</h2>
-    <p class="lead">Una aplicación web para llevar tu biblioteca personal. Está en producción, con usuarios reales.</p>
-    <p>La desarrollé full-stack en TypeScript con base de datos SQL. El código está separado en capas para que crezca sin enredarse, y ningún cambio llega a los usuarios sin pasar por las pruebas.</p>
+    <p class="lead">Una app web que hice para tener tu biblioteca personal en orden. Ya está en línea y hay gente usándola.</p>
+    <p>Hice tanto lo que se ve como lo que corre por detrás, en TypeScript y con una base de datos SQL. Cada cambio pasa por las pruebas antes de llegar a los usuarios, así:</p>
     <ol class="ruta" aria-label="Camino de cada cambio"><li>Cambio en Git</li><li>Pruebas unitarias</li><li>Pruebas end-to-end</li><li>Producción</li></ol>
     <ul class="tags"><li>TypeScript</li><li>SQL</li><li>GitHub Actions</li><li>Arquitectura en capas</li></ul>
     <a class="btn rojo" href="https://ohralia.vercel.app" target="_blank" rel="noopener">Abrir Ohralia</a>
@@ -47,14 +47,14 @@
 <section id="agente" data-n="Agente">
   <article class="panel ancho">
     <h2>Un agente que aprende a jugar</h2>
-    <p class="lead">Mi proyecto de título: un agente de aprendizaje por refuerzo profundo (Deep Q-Network) que aprende a resolver niveles de un videojuego 2D.</p>
-    <p>Diseñé el entorno para entrenar, evaluar y comparar agentes, con entrenamiento en GPU y análisis de resultados.</p>
+    <p class="lead">Para mi proyecto de título hice un programa que aprende a pasar niveles de un videojuego 2D a punta de ensayo y error.</p>
+    <p>Usé aprendizaje por refuerzo profundo (Deep Q-Network). También armé el entorno para entrenar a los agentes en GPU, evaluarlos y compararlos.</p>
     <div class="demo">
       <canvas id="juego" role="img" aria-label="Mapa donde un barquito aprende a llegar al tesoro sin caer en remolinos"></canvas>
       <div class="ctrl"><button id="jugar" type="button">Pausar</button><button id="mapa" type="button">Otro mapa</button><button id="cero" type="button">Olvidar todo</button>
       <label for="vel">Velocidad <input id="vel" type="range" min="1" max="60" value="20"></label></div>
       <div class="cifras"><p><b id="ep">0</b> intentos</p><p><b id="ok">0%</b> llega al tesoro, últimos 20</p><canvas id="curva" role="img" aria-label="Resultado de los últimos intentos"></canvas></div>
-      <p class="nota">Aprende en vivo, aquí en tu navegador. Toca una casilla para poner o quitar un remolino y mira cómo se adapta. Es una versión mínima (Q-learning tabular) de la idea; el proyecto de título usa redes neuronales.</p>
+      <p class="nota">Este barquito está aprendiendo ahora mismo, en tu navegador. Toca una casilla para poner o quitar un remolino y mira cómo se las arregla. Es una versión chica, con Q-learning tabular; la de mi proyecto usa redes neuronales.</p>
     </div>
     <ul class="tags"><li>Python</li><li>PyTorch</li><li>Pandas</li><li>SQLite</li><li>Streamlit</li></ul>
   </article>
@@ -63,24 +63,24 @@
 <section id="experiencia" data-n="Experiencia" class="der">
   <article class="panel">
     <h2>Experiencia y formación</h2>
-    <div class="hito"><h3>Desarrollo web, ANFU</h3><p class="sub">Práctica profesional</p><p>Desarrollé el sitio corporativo en WordPress e implementé la tienda en línea en Shopify.</p></div>
-    <div class="hito"><h3>Curso de edición de video, Universidad Andrés Bello</h3><p class="sub">Práctica profesional</p><p>Diseñé e impartí un curso de verano para estudiantes de enseñanza media.</p></div>
-    <div class="hito"><h3>Ingeniería en Computación e Informática</h3><p class="sub">Universidad Andrés Bello, 2021–2026</p><p>Titulado con distinción <strong>Cum Laude</strong>.</p></div>
-    <div class="hito"><h3>Certificaciones y cursos</h3><p>IBM: Inteligencia Artificial, Ingeniería de Software y Ciencia de Datos (2025). Desarrollo Front-End Angular, CoderHouse (2024).</p></div>
-    <div class="hito"><h3>Idiomas</h3><p>Español nativo. Inglés C1, <a href="https://cert.efset.org/es/11aULT" target="_blank" rel="noopener">certificado EF SET</a>, con un curso de 4 meses en Toronto.</p></div>
+    <div class="hito"><h3>Desarrollo web, ANFU</h3><p class="sub">Práctica profesional</p><p>Hice el sitio de la empresa en WordPress y su tienda en línea en Shopify.</p></div>
+    <div class="hito"><h3>Curso de edición de video, Universidad Andrés Bello</h3><p class="sub">Práctica profesional</p><p>Preparé y di un curso de verano para estudiantes de enseñanza media.</p></div>
+    <div class="hito"><h3>Ingeniería en Computación e Informática</h3><p class="sub">Universidad Andrés Bello, 2021–2026</p><p>Me titulé con distinción <strong>Cum Laude</strong>.</p></div>
+    <div class="hito"><h3>Certificaciones y cursos</h3><p>Con IBM saqué Inteligencia Artificial, Ingeniería de Software y Ciencia de Datos (2025). En CoderHouse hice Desarrollo Front-End con Angular (2024).</p></div>
+    <div class="hito"><h3>Idiomas</h3><p>Español nativo e inglés C1 (<a href="https://cert.efset.org/es/11aULT" target="_blank" rel="noopener">aquí está el certificado</a>). Estudié inglés 4 meses en Toronto.</p></div>
   </article>
 </section>
 
 <section id="herramientas" data-n="Herramientas">
   <article class="panel noche">
     <h2>Con qué trabajo</h2>
-    <p class="lead">El faro es mi servidor: un Linux Debian sin interfaz gráfica que administro por SSH.</p>
+    <p class="lead">Ese faro es mi servidor: un Debian sin interfaz gráfica que manejo por SSH.</p>
     <dl>
       <div><dt>Lenguajes</dt><dd>Python, TypeScript, JavaScript, C, SQL</dd></div>
-      <div><dt>Ingeniería</dt><dd>Pruebas automatizadas, CI con GitHub Actions, Git</dd></div>
+      <div><dt>Pruebas y despliegue</dt><dd>Pruebas automatizadas, GitHub Actions, Git</dd></div>
       <div><dt>IA y datos</dt><dd>PyTorch, aprendizaje por refuerzo, APIs de LLM, Pandas, NumPy, SQLite, Jupyter, Streamlit</dd></div>
       <div><dt>Interfaces</dt><dd>HTML, CSS, React, Angular, Shopify</dd></div>
-      <div><dt>Desarrollo asistido</dt><dd>Claude, Claude Code, ChatGPT y Codex</dd></div>
+      <div><dt>IA para programar</dt><dd>Claude, Claude Code, ChatGPT y Codex</dd></div>
     </dl>
   </article>
 </section>
@@ -97,8 +97,8 @@
       <path fill="#d6202f" d="M124 160c-1-12 0-22 2-31 40 17 108 17 148 0 2 9 3 19 2 31-34 16-118 16-152 0z"/><path fill="#a31423" d="M236 141c14-2 27-6 38-12 2 9 3 19 2 31-12 6-26 9-41 11 2-10 3-20 1-30z"/>
       <g fill="none" stroke="#c98a1f" stroke-width="2.500" stroke-linecap="round"><path d="M150 96c26 10 62 11 84 4M140 114c30 11 74 12 98 4M168 76c18 6 38 6 52 2M84 162c16 9 34 14 52 17M96 154c5 3 10 5 16 7M262 180c18-3 34-8 48-15"/></g>
     </svg></div>
-    <p class="nombre">Equipo de software o IA</p>
-    <p>Para sumarme como ingeniero. Estoy en Santiago de Chile.</p>
+    <p class="nombre">Un buen equipo</p>
+    <p>Busco trabajo como ingeniero de software o IA en Santiago. Si tu equipo está contratando, ¡conversemos!</p>
     <div class="btns"><a class="btn rojo" href="https://www.linkedin.com/in/ignaciozanartu/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/IgnacioZanaHopp" target="_blank" rel="noopener">GitHub</a></div>
   </article>
 </section>
