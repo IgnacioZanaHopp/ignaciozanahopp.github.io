@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Ignacio Zañartu Höppner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ignacio Zañartu Höppner, ingeniero en computación e informática. Software de punta a punta e IA aplicada. Santiago, Chile.">
+<link rel="canonical" href="https://ignaciozanahopp.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ignaciozanahopp.github.io/"><meta property="og:title" content="Ignacio Zañartu Höppner, portafolio">
+<meta property="og:description" content="Ingeniero en Computación e Informática. Software de punta a punta e IA aplicada. Un portafolio que se recorre en barco."><meta property="og:image" content="https://ignaciozanahopp.github.io/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<canvas id="mar" aria-hidden="true"></canvas>
+<a class="saltar" href="#ohralia">Saltar a los proyectos</a>
+<header>
+  <a class="marca" href="#inicio">Ignacio Zañartu</a>
+  <nav aria-label="Secciones"><a href="#ohralia">Ohralia</a><a href="#agente">Agente</a><a href="#experiencia">Experiencia</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a></nav>
+  <button id="pose" type="button"><span>Próxima parada<b id="rumbo">Ohralia</b></span>
+    <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+      <path d="M4 40h56v9a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#7a4524"/><path d="M4 40h56v5H4z" fill="#a5653a"/>
+      <circle cx="32" cy="27" r="22" fill="#cfeeff"/><path d="M10.500 31a22 22 0 0 0 43 0z" fill="#8fd0f2"/>
+      <g id="aguja"><path d="M32 10l4.500 17h-9z" fill="#d6202f"/><path d="M32 44l4.500-17h-9z" fill="#12233f"/></g><circle cx="32" cy="27" r="2.600" fill="#ffd24a"/>
+      <path d="M17 21a17 17 0 0 1 9-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><circle cx="32" cy="27" r="22" fill="none" stroke="#12233f" stroke-width="2.500"/>
+    </svg></button>
+</header>
+<main>
+<section id="inicio" data-n="Inicio">
+  <div class="hero">
+    <h1>Ignacio Zañartu Höppner</h1>
+    <p>Ingeniero en Computación e Informática. Desarrollo software de punta a punta, del diseño a producción, y uso inteligencia artificial para resolver problemas concretos.</p>
+    <div class="btns"><a class="btn rojo" href="#ohralia">Ver proyectos</a><a class="btn" href="#contacto">Contacto</a></div>
+  </div>
+  <button id="salto" type="button">Impulsar el barco</button>
+</section>
+
+<section id="ohralia" data-n="Ohralia" class="der">
+  <article class="panel">
+    <h2>Ohralia</h2>
+    <p class="lead">Una aplicación web para llevar tu biblioteca personal. Está en producción, con usuarios reales.</p>
+    <p>La desarrollé full-stack en TypeScript con base de datos SQL. El código está separado en capas para que crezca sin enredarse, y ningún cambio llega a los usuarios sin pasar por las pruebas.</p>
+    <ol class="ruta" aria-label="Camino de cada cambio"><li>Cambio en Git</li><li>Pruebas unitarias</li><li>Pruebas end-to-end</li><li>Producción</li></ol>
+    <ul class="tags"><li>TypeScript</li><li>SQL</li><li>GitHub Actions</li><li>Arquitectura en capas</li></ul>
+    <a class="btn rojo" href="https://ohralia.vercel.app" target="_blank" rel="noopener">Abrir Ohralia</a>
+  </article>
+</section>
+
+<section id="agente" data-n="Agente">
+  <article class="panel ancho">
+    <h2>Un agente que aprende a jugar</h2>
+    <p class="lead">Mi proyecto de título: un agente de aprendizaje por refuerzo profundo (Deep Q-Network) que aprende a resolver niveles de un videojuego 2D.</p>
+    <p>Diseñé el entorno para entrenar, evaluar y comparar agentes, con entrenamiento en GPU y análisis de resultados.</p>
+    <div class="demo">
+      <canvas id="juego" role="img" aria-label="Mapa donde un barquito aprende a llegar al tesoro sin caer en remolinos"></canvas>
+      <div class="ctrl"><button id="jugar" type="button">Pausar</button><button id="mapa" type="button">Otro mapa</button><button id="cero" type="button">Olvidar todo</button>
+      <label for="vel">Velocidad <input id="vel" type="range" min="1" max="60" value="20"></label></div>
+      <div class="cifras"><p><b id="ep">0</b> intentos</p><p><b id="ok">0%</b> llega al tesoro, últimos 20</p><canvas id="curva" role="img" aria-label="Resultado de los últimos intentos"></canvas></div>
+      <p class="nota">Aprende en vivo, aquí en tu navegador. Toca una casilla para poner o quitar un remolino y mira cómo se adapta. Es una versión mínima (Q-learning tabular) de la idea; el proyecto de título usa redes neuronales.</p>
+    </div>
+    <ul class="tags"><li>Python</li><li>PyTorch</li><li>Pandas</li><li>SQLite</li><li>Streamlit</li></ul>
+  </article>
+</section>
+
+<section id="experiencia" data-n="Experiencia" class="der">
+  <article class="panel">
+    <h2>Experiencia y formación</h2>
+    <div class="hito"><h3>Desarrollo web, ANFU</h3><p class="sub">Práctica profesional</p><p>Desarrollé el sitio corporativo en WordPress e implementé la tienda en línea en Shopify.</p></div>
+    <div class="hito"><h3>Curso de edición de video, Universidad Andrés Bello</h3><p class="sub">Práctica profesional</p><p>Diseñé e impartí un curso de verano para estudiantes de enseñanza media.</p></div>
+    <div class="hito"><h3>Ingeniería en Computación e Informática</h3><p class="sub">Universidad Andrés Bello, 2021–2026</p><p>Titulado con distinción <strong>Cum Laude</strong>.</p></div>
+    <div class="hito"><h3>Certificaciones y cursos</h3><p>IBM: Inteligencia Artificial, Ingeniería de Software y Ciencia de Datos (2025). Desarrollo Front-End Angular, CoderHouse (2024).</p></div>
+    <div class="hito"><h3>Idiomas</h3><p>Español nativo. Inglés C1, <a href="https://cert.efset.org/es/11aULT" target="_blank" rel="noopener">certificado EF SET</a>, con un curso de 4 meses en Toronto.</p></div>
+  </article>
+</section>
+
+<section id="herramientas" data-n="Herramientas">
+  <article class="panel noche">
+    <h2>Con qué trabajo</h2>
+    <p class="lead">El faro es mi servidor: un Linux Debian sin interfaz gráfica que administro por SSH.</p>
+    <dl>
+      <div><dt>Lenguajes</dt><dd>Python, TypeScript, JavaScript, C, SQL</dd></div>
+      <div><dt>Ingeniería</dt><dd>Pruebas automatizadas, CI con GitHub Actions, Git</dd></div>
+      <div><dt>IA y datos</dt><dd>PyTorch, aprendizaje por refuerzo, APIs de LLM, Pandas, NumPy, SQLite, Jupyter, Streamlit</dd></div>
+      <div><dt>Interfaces</dt><dd>HTML, CSS, React, Angular, Shopify</dd></div>
+      <div><dt>Desarrollo asistido</dt><dd>Claude, Claude Code, ChatGPT y Codex</dd></div>
+    </dl>
+  </article>
+</section>
+
+<section id="contacto" data-n="Contacto" class="der">
+  <article class="cartel">
+    <h2>Se busca</h2>
+    <div class="foto"><svg viewBox="0 0 400 230" role="img" aria-label="Sombrero de paja con cinta roja frente al mar">
+      <path fill="#2f9fe0" d="M0 0h400v230H0z"/><circle cx="200" cy="112" r="92" fill="#8fd6f7"/>
+      <path fill="#fff" d="M0 150c20-26 50-22 60-4 14-20 44-14 46 8 20-6 34 6 34 20H0zM400 138c-24-24-52-16-58 2-18-14-42-4-42 14-18-2-30 8-30 20h130z"/>
+      <path fill="#0b57a8" d="M0 172c34-14 66 10 100 0s66-10 100 0 66 10 100 0 66-12 100 0v58H0z"/>
+      <ellipse cx="200" cy="168" rx="138" ry="30" fill="#b97a1d"/><ellipse cx="200" cy="161" rx="138" ry="29" fill="#f5c344"/>
+      <path fill="#f5c344" d="M124 160c-4-66 26-104 76-104s80 38 76 104c-34 16-118 16-152 0z"/><path fill="#dc9f2a" d="M222 59c36 12 56 48 54 101-14 7-34 10-54 11 16-34 16-78 0-112z"/>
+      <path fill="#d6202f" d="M124 160c-1-12 0-22 2-31 40 17 108 17 148 0 2 9 3 19 2 31-34 16-118 16-152 0z"/><path fill="#a31423" d="M236 141c14-2 27-6 38-12 2 9 3 19 2 31-12 6-26 9-41 11 2-10 3-20 1-30z"/>
+      <g fill="none" stroke="#c98a1f" stroke-width="2.500" stroke-linecap="round"><path d="M150 96c26 10 62 11 84 4M140 114c30 11 74 12 98 4M168 76c18 6 38 6 52 2M84 162c16 9 34 14 52 17M96 154c5 3 10 5 16 7M262 180c18-3 34-8 48-15"/></g>
+    </svg></div>
+    <p class="nombre">Equipo de software o IA</p>
+    <p>Para sumarme como ingeniero. Estoy en Santiago de Chile.</p>
+    <div class="btns"><a class="btn rojo" href="https://www.linkedin.com/in/ignaciozanartu/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/IgnacioZanaHopp" target="_blank" rel="noopener">GitHub</a></div>
+  </article>
+</section>
+</main>
+<footer><p>Ignacio Zañartu Höppner, Santiago de Chile</p><a href="#inicio">Volver a zarpar</a></footer>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+<script src="app.js"></script><script type="module" src="escena.js"></script>
+</body></html>
