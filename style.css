@@ -27,7 +27,7 @@ section+section{margin-top:45vh}
 .hero{color:#fff;max-width:620px}.hero p{font-size:clamp(17px,1.500vw,20px);margin:18px 0 26px;max-width:33em;font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:#fff;color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-3px)}.rojo{background:var(--rojo);color:#fff}
+.btn:hover{transform:translateY(-3px)}.rojo{background:var(--rojo);color:#fff}.paja{background:var(--paja)}
 #salto{position:absolute;right:max(5vw,16px);bottom:7vh;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #fff;background:var(--ink);color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer}
 .panel{width:min(100%,540px);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:clamp(22px,3vw,40px);display:grid;gap:18px}
 .panel.ancho{width:min(100%,600px)}.panel>.btn{justify-self:start}
@@ -62,8 +62,9 @@ html.rapido-abierto{overflow:hidden;scroll-behavior:auto}
 #rapido{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:var(--ink);background:#fff;font:16px/1.4 Figtree,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
 #rapido::backdrop{background:#fff}
 .rapido-resumen{max-width:1120px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px}
-.rapido-intro{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:center;border-bottom:3px solid var(--rojo);padding-bottom:18px}
+.rapido-intro{position:relative;padding-right:64px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:center;border-bottom:3px solid var(--rojo);padding-bottom:18px}
 #rapido h2{font-size:44px}
+.rapido-x{position:absolute;right:0;top:0;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}.rapido-x:hover{background:var(--paja)}
 #rapido h3{font:400 20px/1.2 Dela,Impact,sans-serif;margin-bottom:8px;text-wrap:balance}
 .rapido-contenido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"busco busco" "ohralia agente" "experiencia agente" "herramientas idiomas";gap:20px 32px}
 .rapido-busco{grid-area:busco}.rapido-ohralia{grid-area:ohralia}.rapido-agente{grid-area:agente}.rapido-experiencia{grid-area:experiencia}.rapido-herramientas{grid-area:herramientas}.rapido-idiomas{grid-area:idiomas}
@@ -71,17 +72,20 @@ html.rapido-abierto{overflow:hidden;scroll-behavior:auto}
 .rapido-agente{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:start}
 #rapido-video{display:block;width:100%;height:auto;aspect-ratio:16/15;border:2px solid var(--ink);border-radius:8px;image-rendering:pixelated}
 .rapido-acciones{border-top:2px solid var(--ink);padding-top:18px}
-#cerrar-rapido{margin-left:auto;background:var(--paja)}
+#cerrar-rapido{margin-left:auto}
 @media(max-width:700px){
   #rapido{padding:16px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
   .rapido-resumen{gap:12px;justify-content:flex-start}
-  .rapido-intro{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:12px}
+  .rapido-intro{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 12px}
+  .rapido-x{top:-5px;right:-8px}
   #rapido h2{font-size:34px}#rapido h3{font-size:18px;margin-bottom:6px}
   .rapido-contenido{grid-template-columns:minmax(0,1fr);grid-template-areas:"busco" "ohralia" "agente" "experiencia" "herramientas" "idiomas";gap:12px}
   .rapido-agente{grid-template-columns:minmax(0,1fr) 120px;gap:12px}
   #rapido .tags{gap:6px}#rapido .tags li{font-size:14px;padding:3px 9px}
-  .rapido-acciones{gap:8px;padding-top:12px}
-  #rapido .btn{justify-content:center;font-size:14px;padding:0 12px}
+  /* En el celular los enlaces quedan siempre a la vista, abajo. */
+  .rapido-acciones{display:contents}
+  .rapido-enlaces{order:1;position:sticky;bottom:-16px;margin:0 -16px -16px;padding:12px 16px 16px;gap:8px;background:#fff;border-top:2px solid var(--ink)}
+  #rapido .btn{justify-content:center;font-size:15px;padding:0 12px}.rapido-enlaces .btn{flex:1}
   #cerrar-rapido{width:100%;margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){#rapido .btn:hover,#abrir-rapido:hover{transform:none}}

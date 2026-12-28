@@ -28,7 +28,7 @@
   <div class="hero">
     <h1>Ignacio Zañartu Höppner</h1>
     <p>Hola, soy ingeniero en computación e informática. Me gusta hacer software completo, desde la idea hasta que alguien lo está usando, y meterle IA cuando de verdad sirve.</p>
-    <div class="btns"><a class="btn rojo" href="#ohralia">Ver proyectos</a><a class="btn" href="#contacto">Contacto</a><button class="btn" id="abrir-rapido" type="button" aria-haspopup="dialog" aria-controls="rapido">Voy apurado</button></div>
+    <div class="btns"><a class="btn rojo" href="#ohralia">Ver proyectos</a><a class="btn" href="#contacto">Contacto</a><button class="btn paja" id="abrir-rapido" type="button" aria-haspopup="dialog" aria-controls="rapido">Voy apurado</button></div>
   </div>
   <button id="salto" type="button">Impulsar el barco</button>
 </section>
@@ -114,12 +114,13 @@
   <div class="rapido-resumen">
     <div class="rapido-intro">
       <h2 id="rapido-titulo" tabindex="-1" autofocus>En un minuto</h2>
+      <button class="rapido-x" type="button" aria-label="Cerrar el resumen" data-cerrar><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
       <p>Soy Ignacio Zañartu Höppner, ingeniero en computación e informática. Me titulé Cum Laude en la Universidad Andrés Bello en 2026.</p>
     </div>
     <div class="rapido-contenido">
       <div class="rapido-busco">
         <h3>Qué busco</h3>
-        <p>Trabajo como ingeniero de software o IA en Santiago, presencial, híbrido o remoto. Puedo partir en enero de 2027.</p>
+        <p>Trabajo como ingeniero de software o IA en Santiago, presencial, híbrido o remoto. Puedo empezar de inmediato.</p>
       </div>
       <div class="rapido-ohralia">
         <h3>Ohralia</h3>
@@ -129,7 +130,7 @@
       <div class="rapido-agente">
         <div>
           <h3 id="rapido-agente-titulo">Agente que juega Mario</h3>
-          <p>Mi proyecto de título. Aprendió a pasar el nivel 1-1 a punta de ensayo y error: 34 de 50 pruebas. Python y PyTorch.</p>
+          <p>Mi proyecto de título. Aprendió a punta de ensayo y error y pasa el nivel 1-1 en 34 de 50 pruebas. Un programa con reglas fijas lo intentó 3.000 veces y no pudo nunca. Python y PyTorch.</p>
         </div>
         <video id="rapido-video" muted loop playsinline controls preload="none" width="512" height="480" poster="video/entrenado.png" aria-labelledby="rapido-agente-titulo"><source src="video/entrenado.mp4" type="video/mp4"><source src="video/entrenado.webm" type="video/webm"></video>
       </div>
@@ -147,10 +148,12 @@
       </div>
     </div>
     <div class="btns rapido-acciones">
-      <a class="btn rojo" href="cv/Ignacio-Zanartu-CV.pdf" download>Descargar CV</a>
-      <a class="btn" href="https://www.linkedin.com/in/ignaciozanartu/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/IgnacioZanaHopp" target="_blank" rel="noopener">GitHub</a>
-      <button class="btn" id="cerrar-rapido" type="button">Ver el viaje completo</button>
+      <div class="btns rapido-enlaces">
+        <a class="btn rojo" href="cv/Ignacio-Zanartu-CV.pdf" target="_blank" rel="noopener">Ver CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/ignaciozanartu/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/IgnacioZanaHopp" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <button class="btn paja" id="cerrar-rapido" type="button" data-cerrar>Ver el viaje completo</button>
     </div>
   </div>
 </dialog>

@@ -46,16 +46,17 @@ $('pose').onclick = () => secs[(actual + 1) % secs.length].scrollIntoView();
     estado.tapado = true;
     reproducir();
   }
-  abrir.addEventListener('click', mostrar);
-  $('cerrar-rapido').addEventListener('click', () => rapido.close());
-  // Esc usa el cierre nativo del dialog; ambos caminos restauran la página aquí.
+  // Queda en el historial: así el gesto de volver del celular cierra el resumen y no la página.
+  abrir.addEventListener('click', () => { history.pushState({ rapido: 1 }, '', '#rapido'); mostrar(); });
+  rapido.querySelectorAll('[data-cerrar]').forEach(b => b.addEventListener('click', () => rapido.close()));
+  // Esc usa el cierre nativo del dialog; todos los caminos restauran la página aquí.
   rapido.addEventListener('close', () => {
     if (rapido.open) return;
     video.pause();
     document.documentElement.classList.remove('rapido-abierto');
     if (scrollAnterior) document.body.style.setProperty('--rapido-scroll', scrollAnterior);
     else document.body.style.removeProperty('--rapido-scroll');
-    if (location.hash === '#rapido') history.replaceState(history.state, '', location.pathname + location.search);
+    if (location.hash === '#rapido') history.state?.rapido ? history.back() : history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo(posicion);
     ubicar();
     abrir.focus({ preventScroll: true });
