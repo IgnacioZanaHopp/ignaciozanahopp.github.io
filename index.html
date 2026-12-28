@@ -47,8 +47,15 @@
 <section id="agente" data-n="Agente">
   <article class="panel ancho">
     <h2>Un agente que aprende a jugar</h2>
-    <p class="lead">Para mi proyecto de título hice un programa que aprende a pasar niveles de un videojuego 2D a punta de ensayo y error.</p>
+    <p class="lead">Para mi proyecto de título hice un programa que aprende a pasar niveles de Super Mario Bros. a punta de ensayo y error.</p>
+    <div class="partida">
+      <figure><video muted loop playsinline preload="none" width="512" height="480" poster="video/entrenado.png" aria-label="El agente entrenado cruza el nivel 1-1 y llega a la bandera"><source src="video/entrenado.mp4" type="video/mp4"><source src="video/entrenado.webm" type="video/webm"></video><figcaption><b>Después de 30.000 intentos</b>Cruza el nivel 1-1 y llega a la bandera.</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" width="512" height="480" poster="video/azar.png" aria-label="El agente sin entrenar se mueve al azar y pierde varias veces"><source src="video/azar.mp4" type="video/mp4"><source src="video/azar.webm" type="video/webm"></video><figcaption><b>Sin entrenar</b>Aprieta botones al azar y pierde una y otra vez.</figcaption></figure>
+      <button id="pausa" type="button">Pausar videos</button>
+    </div>
+    <ul class="datos"><li><b>255.000</b>intentos, sumando todos los entrenamientos</li><li><b>34 de 50</b>pruebas en que pasa el nivel</li><li><b>0 de 3.000</b>lo mismo, con un programa de reglas fijas</li></ul>
     <p>Usé aprendizaje por refuerzo profundo (Deep Q-Network). También armé el entorno para entrenar a los agentes en GPU, evaluarlos y compararlos.</p>
+    <h3>Y este aprende frente a ti</h3>
     <div class="demo">
       <canvas id="juego" role="img" aria-label="Mapa donde un barquito aprende a llegar al tesoro sin caer en remolinos"></canvas>
       <div class="ctrl"><button id="jugar" type="button">Pausar</button><button id="mapa" type="button">Otro mapa</button><button id="cero" type="button">Olvidar todo</button>

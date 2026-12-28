@@ -25,6 +25,14 @@ function medir() {
 addEventListener('scroll', medir, { passive: true }); addEventListener('resize', ubicar); addEventListener('load', ubicar); document.fonts?.ready.then(ubicar); new ResizeObserver(ubicar).observe(document.querySelector('main')); ubicar();
 $('pose').onclick = () => secs[(actual + 1) % secs.length].scrollIntoView();
 
+// --- Partidas grabadas del agente: corren solo cuando están a la vista ---
+{
+  const vids = [...document.querySelectorAll('.partida video')], bot = $('pausa'); let quiere = !quieto, cerca = false;
+  const dar = () => { bot.textContent = quiere ? 'Pausar videos' : 'Ver videos'; vids.forEach(v => quiere && cerca ? v.play().catch(e => { if (e.name === 'NotAllowedError') v.controls = true; }) : v.pause()); };
+  new IntersectionObserver(x => { cerca = x[x.length - 1].isIntersecting; dar(); }, { rootMargin: '150px 0px' }).observe(document.querySelector('.partida'));
+  bot.onclick = () => { quiere = !quiere; dar(); };
+}
+
 // --- Movimiento de la interfaz ---
 gsap.registerPlugin(ScrollTrigger);
 if (!quieto) {
