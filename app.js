@@ -1,6 +1,7 @@
 {
 const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const secs = [...document.querySelectorAll('section')];
+const rapido = $('rapido');
 
 // --- Brújula: apunta a la próxima parada y sirve de navegación ---
 const estado = window.viaje = { meta: 0, secs, quieto };
@@ -11,7 +12,7 @@ function medir() {
   const vh = innerHeight; let p = 0;
   for (let i = 1; i < secs.length; i++) p += Math.min(1, Math.max(0, (vh - topes[i] + scrollY) / (vh * .8)));
   estado.meta = p;
-  estado.tapado = fichas.some(([a, b, w]) => w > innerWidth * .85 && a < scrollY + vh * .12 && b > scrollY + vh * .95);
+  estado.tapado = rapido.open || fichas.some(([a, b, w]) => w > innerWidth * .85 && a < scrollY + vh * .12 && b > scrollY + vh * .95);
   const n = Math.round(p), sig = (n + 1) % secs.length;
   if (n !== actual) {
     actual = n;
@@ -24,6 +25,50 @@ function medir() {
 }
 addEventListener('scroll', medir, { passive: true }); addEventListener('resize', ubicar); addEventListener('load', ubicar); document.fonts?.ready.then(ubicar); new ResizeObserver(ubicar).observe(document.querySelector('main')); ubicar();
 $('pose').onclick = () => secs[(actual + 1) % secs.length].scrollIntoView();
+
+// --- Resumen para reclutadores ---
+{
+  const abrir = $('abrir-rapido'), video = $('rapido-video');
+  const movimiento = matchMedia('(prefers-reduced-motion:reduce)');
+  let posicion, scrollAnterior;
+  function reproducir() {
+    if (!rapido.open || movimiento.matches || document.hidden) { video.pause(); return; }
+    video.play().catch(() => { /* Los controles permiten iniciarlo si se bloquea la reproducción. */ });
+  }
+  function mostrar() {
+    if (rapido.open) return;
+    posicion = { left: scrollX, top: scrollY, behavior: 'instant' };
+    scrollAnterior = document.body.style.getPropertyValue('--rapido-scroll');
+    document.body.style.setProperty('--rapido-scroll', `${-scrollY}px`);
+    document.documentElement.classList.add('rapido-abierto');
+    rapido.showModal();
+    rapido.scrollTop = 0;
+    estado.tapado = true;
+    reproducir();
+  }
+  abrir.addEventListener('click', mostrar);
+  $('cerrar-rapido').addEventListener('click', () => rapido.close());
+  // Esc usa el cierre nativo del dialog; ambos caminos restauran la página aquí.
+  rapido.addEventListener('close', () => {
+    if (rapido.open) return;
+    video.pause();
+    document.documentElement.classList.remove('rapido-abierto');
+    if (scrollAnterior) document.body.style.setProperty('--rapido-scroll', scrollAnterior);
+    else document.body.style.removeProperty('--rapido-scroll');
+    if (location.hash === '#rapido') history.replaceState(history.state, '', location.pathname + location.search);
+    window.scrollTo(posicion);
+    ubicar();
+    abrir.focus({ preventScroll: true });
+  });
+  video.addEventListener('play', () => { if (!rapido.open) video.pause(); });
+  movimiento.addEventListener('change', reproducir);
+  document.addEventListener('visibilitychange', reproducir);
+  addEventListener('hashchange', () => {
+    if (location.hash === '#rapido') mostrar();
+    else if (rapido.open) rapido.close();
+  });
+  if (location.hash === '#rapido') mostrar();
+}
 
 // --- Partidas grabadas del agente: corren solo cuando están a la vista ---
 {

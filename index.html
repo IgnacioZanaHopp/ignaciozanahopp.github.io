@@ -28,7 +28,7 @@
   <div class="hero">
     <h1>Ignacio Zañartu Höppner</h1>
     <p>Hola, soy ingeniero en computación e informática. Me gusta hacer software completo, desde la idea hasta que alguien lo está usando, y meterle IA cuando de verdad sirve.</p>
-    <div class="btns"><a class="btn rojo" href="#ohralia">Ver proyectos</a><a class="btn" href="#contacto">Contacto</a></div>
+    <div class="btns"><a class="btn rojo" href="#ohralia">Ver proyectos</a><a class="btn" href="#contacto">Contacto</a><button class="btn" id="abrir-rapido" type="button" aria-haspopup="dialog" aria-controls="rapido">Voy apurado</button></div>
   </div>
   <button id="salto" type="button">Impulsar el barco</button>
 </section>
@@ -110,6 +110,50 @@
   </article>
 </section>
 </main>
+<dialog id="rapido" aria-labelledby="rapido-titulo">
+  <div class="rapido-resumen">
+    <div class="rapido-intro">
+      <h2 id="rapido-titulo" tabindex="-1" autofocus>En un minuto</h2>
+      <p>Soy Ignacio Zañartu Höppner, ingeniero en computación e informática. Me titulé Cum Laude en la Universidad Andrés Bello en 2026.</p>
+    </div>
+    <div class="rapido-contenido">
+      <div class="rapido-busco">
+        <h3>Qué busco</h3>
+        <p>Trabajo como ingeniero de software o IA en Santiago, presencial, híbrido o remoto. Puedo partir en enero de 2027.</p>
+      </div>
+      <div class="rapido-ohralia">
+        <h3>Ohralia</h3>
+        <p>App web para tener tu biblioteca personal en orden. Está en línea y hay gente usándola. TypeScript, React y SQL.</p>
+        <a href="https://ohralia.vercel.app" target="_blank" rel="noopener">Abrir Ohralia</a>
+      </div>
+      <div class="rapido-agente">
+        <div>
+          <h3 id="rapido-agente-titulo">Agente que juega Mario</h3>
+          <p>Mi proyecto de título. Aprendió a pasar el nivel 1-1 a punta de ensayo y error: 34 de 50 pruebas. Python y PyTorch.</p>
+        </div>
+        <video id="rapido-video" muted loop playsinline controls preload="none" width="512" height="480" poster="video/entrenado.png" aria-labelledby="rapido-agente-titulo"><source src="video/entrenado.mp4" type="video/mp4"><source src="video/entrenado.webm" type="video/webm"></video>
+      </div>
+      <div class="rapido-experiencia">
+        <h3>Experiencia</h3>
+        <p>Práctica de desarrollo web en ANFU: sitio en WordPress y tienda en Shopify. Curso de edición de video en la UNAB: lo preparé y lo di.</p>
+      </div>
+      <div class="rapido-herramientas">
+        <h3>Herramientas</h3>
+        <ul class="tags"><li>Python</li><li>TypeScript</li><li>React</li><li>Angular</li><li>SQL</li><li>PyTorch</li><li>GitHub Actions</li><li>Linux</li></ul>
+      </div>
+      <div class="rapido-idiomas">
+        <h3>Idiomas</h3>
+        <p>Español nativo e inglés C1.</p>
+      </div>
+    </div>
+    <div class="btns rapido-acciones">
+      <a class="btn rojo" href="cv/Ignacio-Zanartu-CV.pdf" download>Descargar CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/ignaciozanartu/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/IgnacioZanaHopp" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn" id="cerrar-rapido" type="button">Ver el viaje completo</button>
+    </div>
+  </div>
+</dialog>
 <footer><p>Ignacio Zañartu Höppner, Santiago de Chile</p><a href="#inicio">Volver a zarpar</a></footer>
 <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
 <script src="app.js"></script><script type="module" src="escena.js"></script>

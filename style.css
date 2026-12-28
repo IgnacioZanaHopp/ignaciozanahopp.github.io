@@ -55,3 +55,33 @@ footer{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:8px 24px
 @media(max-width:860px){section{padding-bottom:12vh}section:not(#inicio){padding-top:58vh;align-items:flex-start}section+section{margin-top:12vh}.panel,.panel.ancho{width:100%}.cartel{margin:auto}#salto{bottom:5vh}}
 @media(max-width:480px){.partida{grid-template-columns:minmax(0,1fr)}.partida figure+figure{grid-template-columns:44% minmax(0,1fr);gap:14px;align-items:center}.datos{grid-template-columns:minmax(0,1fr);gap:10px}.datos li{display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;align-items:baseline}.datos b{font-size:18px;white-space:nowrap}.cifras{grid-template-columns:auto minmax(0,1fr)}#curva{grid-column:1/-1}.panel{padding:20px 18px}.ruta{font-size:13px}.marca{font-size:15px}#pose{gap:6px}#pose svg{width:60px;height:60px;margin-bottom:-18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#salto{display:none}}
+
+/* Resumen a pantalla completa, independiente de las paradas del viaje. */
+html.rapido-abierto{overflow:hidden;scroll-behavior:auto}
+.rapido-abierto body{position:fixed;top:var(--rapido-scroll);width:100%;overflow:hidden}
+#rapido{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:var(--ink);background:#fff;font:16px/1.4 Figtree,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+#rapido::backdrop{background:#fff}
+.rapido-resumen{max-width:1120px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.rapido-intro{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:center;border-bottom:3px solid var(--rojo);padding-bottom:18px}
+#rapido h2{font-size:44px}
+#rapido h3{font:400 20px/1.2 Dela,Impact,sans-serif;margin-bottom:8px;text-wrap:balance}
+.rapido-contenido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"busco busco" "ohralia agente" "experiencia agente" "herramientas idiomas";gap:20px 32px}
+.rapido-busco{grid-area:busco}.rapido-ohralia{grid-area:ohralia}.rapido-agente{grid-area:agente}.rapido-experiencia{grid-area:experiencia}.rapido-herramientas{grid-area:herramientas}.rapido-idiomas{grid-area:idiomas}
+.rapido-ohralia>a{display:inline-block;margin-top:6px;color:var(--mar);font-weight:700;text-underline-offset:3px}
+.rapido-agente{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:start}
+#rapido-video{display:block;width:100%;height:auto;aspect-ratio:16/15;border:2px solid var(--ink);border-radius:8px;image-rendering:pixelated}
+.rapido-acciones{border-top:2px solid var(--ink);padding-top:18px}
+#cerrar-rapido{margin-left:auto;background:var(--paja)}
+@media(max-width:700px){
+  #rapido{padding:16px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+  .rapido-resumen{gap:12px;justify-content:flex-start}
+  .rapido-intro{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:12px}
+  #rapido h2{font-size:34px}#rapido h3{font-size:18px;margin-bottom:6px}
+  .rapido-contenido{grid-template-columns:minmax(0,1fr);grid-template-areas:"busco" "ohralia" "agente" "experiencia" "herramientas" "idiomas";gap:12px}
+  .rapido-agente{grid-template-columns:minmax(0,1fr) 120px;gap:12px}
+  #rapido .tags{gap:6px}#rapido .tags li{font-size:14px;padding:3px 9px}
+  .rapido-acciones{gap:8px;padding-top:12px}
+  #rapido .btn{justify-content:center;font-size:14px;padding:0 12px}
+  #cerrar-rapido{width:100%;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#rapido .btn:hover,#abrir-rapido:hover{transform:none}}
