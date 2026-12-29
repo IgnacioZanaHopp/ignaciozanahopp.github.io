@@ -68,7 +68,7 @@ html.rapido-abierto{overflow:hidden;scroll-behavior:auto}
 #rapido h3{font:400 20px/1.2 Dela,Impact,sans-serif;margin-bottom:8px;text-wrap:balance}
 .rapido-contenido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"busco busco" "ohralia agente" "experiencia agente" "herramientas idiomas";gap:20px 32px}
 .rapido-busco{grid-area:busco}.rapido-ohralia{grid-area:ohralia}.rapido-agente{grid-area:agente}.rapido-experiencia{grid-area:experiencia}.rapido-herramientas{grid-area:herramientas}.rapido-idiomas{grid-area:idiomas}
-.rapido-ohralia>a{display:inline-block;margin-top:6px;color:var(--mar);font-weight:700;text-underline-offset:3px}
+.rapido-ohralia>a,.rapido-agente a{display:inline-block;margin-top:6px;color:var(--mar);font-weight:700;text-underline-offset:3px}
 .rapido-agente{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:start}
 #rapido-video{display:block;width:100%;height:auto;aspect-ratio:16/15;border:2px solid var(--ink);border-radius:8px;image-rendering:pixelated}
 .rapido-acciones{border-top:2px solid var(--ink);padding-top:18px}
