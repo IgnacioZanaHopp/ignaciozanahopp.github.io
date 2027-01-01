@@ -34,13 +34,20 @@
 </section>
 
 <section id="ohralia" data-n="Ohralia" class="der">
-  <article class="panel">
+  <article class="panel ancho">
     <h2>Ohralia</h2>
     <p class="lead">Una app web que hice para tener tu biblioteca personal en orden. Ya está en línea y hay gente usándola.</p>
-    <p>Hice tanto lo que se ve como lo que corre por detrás, en TypeScript y con una base de datos SQL. Cada cambio pasa por las pruebas antes de llegar a los usuarios, así:</p>
+    <div class="en-uso">
+      <video muted loop playsinline preload="none" width="600" height="1200" poster="video/ohralia.webp" aria-label="Ohralia en uso: se abre un libro desde el librero, se anota la página en que va la lectura y se ve el resumen del año"><source src="video/ohralia.mp4" type="video/mp4"><source src="video/ohralia.webm" type="video/webm"></video>
+      <div>
+        <p>Hice tanto lo que se ve como lo que corre por detrás, en TypeScript y con una base de datos SQL.</p>
+        <p class="nota">En el video, la app de verdad con libros de ejemplo.</p>
+        <div class="btns"><a class="btn rojo" href="https://ohralia.vercel.app" target="_blank" rel="noopener">Abrir Ohralia</a><button id="pausa-ohralia" type="button">Pausar video</button></div>
+      </div>
+    </div>
+    <p>Cada cambio pasa por las pruebas antes de llegar a los usuarios, así:</p>
     <ol class="ruta" aria-label="Camino de cada cambio"><li>Cambio en Git</li><li>Pruebas unitarias</li><li>Pruebas end-to-end</li><li>Producción</li></ol>
     <ul class="tags"><li>TypeScript</li><li>SQL</li><li>GitHub Actions</li><li>Arquitectura en capas</li></ul>
-    <a class="btn rojo" href="https://ohralia.vercel.app" target="_blank" rel="noopener">Abrir Ohralia</a>
   </article>
 </section>
 

@@ -71,11 +71,11 @@ $('pose').onclick = () => secs[(actual + 1) % secs.length].scrollIntoView();
   if (location.hash === '#rapido') mostrar();
 }
 
-// --- Partidas grabadas del agente: corren solo cuando están a la vista ---
-{
-  const vids = [...document.querySelectorAll('.partida video')], bot = $('pausa'); let quiere = !quieto, cerca = false;
-  const dar = () => { bot.textContent = quiere ? 'Pausar videos' : 'Ver videos'; vids.forEach(v => quiere && cerca ? v.play().catch(e => { if (e.name === 'NotAllowedError') v.controls = true; }) : v.pause()); };
-  new IntersectionObserver(x => { cerca = x[x.length - 1].isIntersecting; dar(); }, { rootMargin: '150px 0px' }).observe(document.querySelector('.partida'));
+// --- Videos de Ohralia y del agente: corren solo cuando están a la vista ---
+for (const [caja, boton, que] of [['.en-uso', 'pausa-ohralia', 'video'], ['.partida', 'pausa', 'videos']]) {
+  const zona = document.querySelector(caja), vids = [...zona.querySelectorAll('video')], bot = $(boton); let quiere = !quieto, cerca = false;
+  const dar = () => { bot.textContent = `${quiere ? 'Pausar' : 'Ver'} ${que}`; vids.forEach(v => quiere && cerca ? v.play().catch(e => { if (e.name === 'NotAllowedError') v.controls = true; }) : v.pause()); };
+  new IntersectionObserver(x => { cerca = x[x.length - 1].isIntersecting; dar(); }, { rootMargin: '150px 0px' }).observe(zona);
   bot.onclick = () => { quiere = !quiere; dar(); };
 }
 
